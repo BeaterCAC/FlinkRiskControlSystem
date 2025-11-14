@@ -1,0 +1,46 @@
+syntax = "proto3";//指定proto3的语法，默认是proto2
+package ruyuan;//名称空间定义，导入的需要加上名称空间
+option java_package = "com.ruyuan.event.streaming.pojo";
+option java_outer_classname = "EventServerLogProto";//生成的Java类名
+option java_multiple_files = true;//编译后可以生成多个Meassge类
+
+message EventServerLog {
+    //基础字段1-15预留出来
+    string request_id = 1;
+    //时间戳
+    uint64 timestamp = 2;
+
+    //客户端的标识信息
+    string imei = 21;
+    string ip = 22;
+    string network = 23;
+
+    //根据当前用户的标签数据匹配对应的活动信息
+    string user_id = 31;
+    string locale = 32;
+    uint64 birthyear = 33;
+    string gender = 34;
+    uint64 joinedAt = 35;
+    string location = 36;
+    string country = 37;
+    string province = 38;
+    string city = 39;
+    string timezone = 40;
+
+    //活动信息数据
+    //活动编号
+    string event_id = 50;
+    //活动举办者
+    string event_user_id = 51;
+    //活动举办时间
+    uint64 event_start_time = 52;
+    //活动举办的城市
+    string event_city = 53;
+    //活动举办的国家
+    string event_country = 54;
+    //活动举办的省份
+    string event_province = 55;
+
+    //活动的参与情况：报名，不报名，报名后参加，报名后不参加，不报名后参加活动
+    string event_type = 60;
+}

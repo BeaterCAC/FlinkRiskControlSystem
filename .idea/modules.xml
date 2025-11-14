@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/event_ingestion_hbase/event_ingestion_hbase.iml" filepath="$PROJECT_DIR$/event_ingestion_hbase/event_ingestion_hbase.iml" />
+      <module fileurl="file://$PROJECT_DIR$/flink-event/flink-event.iml" filepath="$PROJECT_DIR$/flink-event/flink-event.iml" />
+      <module fileurl="file://$PROJECT_DIR$/flink_engine_module/flink_engine_module.iml" filepath="$PROJECT_DIR$/flink_engine_module/flink_engine_module.iml" />
+    </modules>
+  </component>
+</project>

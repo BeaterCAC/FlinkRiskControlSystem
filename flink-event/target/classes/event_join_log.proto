@@ -1,0 +1,68 @@
+syntax = "proto3";//指定proto3的语法，默认是proto2
+package ruyuan;//名称空间定义，导入的需要加上名称空间
+option java_package = "com.ruyuan.event.streaming.pojo";
+option java_outer_classname = "EventJoinLogProto";//生成的Java类名
+option java_multiple_files = true;//编译后可以生成多个Meassge类
+
+//程序调试的时候，需要的一些监控信息
+message ProcessInfo {
+    //用户是否关联活动
+    bool join_server_log = 1;
+    //重试次数
+    int32 retry_count = 2;
+    //处理时间
+    int64 process_timestamp = 3;
+}
+
+//拼接完成的数据
+message EventJoinLog {
+    //基础字段1-15预留出来
+    string request_id = 1;
+    //时间戳
+    uint64 timestamp = 2;
+    ProcessInfo process_info = 3;
+
+    //客户端的标识信息
+    string imei = 11;
+    string ip = 12;
+    string network = 13;
+    string net_type = 14;
+    string os_name = 15;
+    string os_version = 16;
+
+    //user info
+    string user_id = 31;
+    string locale = 32;
+    uint64 birthyear = 33;
+    string gender = 34;
+    uint64 joinedAt = 35;
+    string location = 36;
+    string country = 37;
+    string province = 38;
+    string city = 39;
+    string timezone = 40;
+
+    //活动编号
+    string event_id = 50;
+    //活动举办者
+    string event_user_id = 51;
+    //活动开始时间
+    uint64 event_start_time = 52;
+    //活动举办的城市
+    string event_city = 53;
+    //活动举办的国家
+    string event_country = 54;
+    //活动举办的省份
+    string event_province = 55;
+
+    //活动的参与情况：报名，不报名，报名后参加，报名后不参加，不报名后参加活动
+    string event_type = 60;
+    int64 join = 61;
+    int64 not_join = 62;
+    int64 invited_join = 63;
+    int64 not_invited_join = 64;
+    int64 interest = 65;
+    int64 not_interest = 66;
+
+
+}
